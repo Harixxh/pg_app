@@ -84,10 +84,11 @@ class ApiService {
     req.fields.addAll({...fields, 'role': 'owner'});
     for (final file in photos) {
       final bytes = await file.readAsBytes();
+      final fname = file.name.contains('.') ? file.name : '${file.name}.jpg';
       req.files.add(http.MultipartFile.fromBytes(
         'photos',
         bytes,
-        filename: file.name,
+        filename: fname,
       ));
     }
     final streamed = await req.send();
@@ -191,10 +192,11 @@ class ApiService {
     req.fields.addAll(fields);
     for (final file in photos) {
       final bytes = await file.readAsBytes();
+      final fname = file.name.contains('.') ? file.name : '${file.name}.jpg';
       req.files.add(http.MultipartFile.fromBytes(
         'photos',
         bytes,
-        filename: file.name,
+        filename: fname,
       ));
     }
     final streamed = await req.send();
@@ -215,10 +217,11 @@ class ApiService {
     req.fields.addAll(fields);
     for (final file in newPhotos) {
       final bytes = await file.readAsBytes();
+      final fname = file.name.contains('.') ? file.name : '${file.name}.jpg';
       req.files.add(http.MultipartFile.fromBytes(
         'photos',
         bytes,
-        filename: file.name,
+        filename: fname,
       ));
     }
     final streamed = await req.send();

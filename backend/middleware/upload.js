@@ -32,6 +32,7 @@ const fileFilter = (_req, file, cb) => {
   const allowedExts = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
   if (
     (file.mimetype && file.mimetype.startsWith('image/')) ||
+    file.mimetype === 'application/octet-stream' ||
     allowedExts.includes(ext)
   ) {
     cb(null, true);
