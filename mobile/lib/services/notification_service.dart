@@ -125,31 +125,36 @@ class NotificationService {
   }
 
   static Future<void> scheduleDailyQuoteNotification() async {
-    final quote = QuoteModel.getTodayQuote();
-    final now = tz.TZDateTime.now(tz.local);
-    var scheduled = tz.TZDateTime(tz.local, now.year, now.month, now.day, 8, 0);
-    if (scheduled.isBefore(now)) {
-      scheduled = scheduled.add(const Duration(days: 1));
-    }
+    try {
+      final quote = QuoteModel.getTodayQuote();
+      final now = tz.TZDateTime.now(tz.local);
+      var scheduled =
+          tz.TZDateTime(tz.local, now.year, now.month, now.day, 8, 0);
+      if (scheduled.isBefore(now)) {
+        scheduled = scheduled.add(const Duration(days: 1));
+      }
 
-    await _localNotifications.zonedSchedule(
-      8001,
-      'Morning Motivation',
-      '"${quote.text}" — ${quote.author}',
-      scheduled,
-      NotificationDetails(
-        android: AndroidNotificationDetails(
-          _quoteChannel.id,
-          _quoteChannel.name,
-          channelDescription: _quoteChannel.description,
-          importance: Importance.defaultImportance,
-          priority: Priority.defaultPriority,
+      await _localNotifications.zonedSchedule(
+        8001,
+        'Morning Motivation',
+        '"${quote.text}" — ${quote.author}',
+        scheduled,
+        NotificationDetails(
+          android: AndroidNotificationDetails(
+            _quoteChannel.id,
+            _quoteChannel.name,
+            channelDescription: _quoteChannel.description,
+            importance: Importance.defaultImportance,
+            priority: Priority.defaultPriority,
+          ),
         ),
-      ),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
-      matchDateTimeComponents: DateTimeComponents.time,
-    );
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+        matchDateTimeComponents: DateTimeComponents.time,
+      );
+    } catch (e) {
+      debugPrint('Daily quote schedule skipped: $e');
+    }
   }
 }

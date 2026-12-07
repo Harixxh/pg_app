@@ -21,10 +21,15 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _bootstrap() async {
-    await Future.delayed(const Duration(milliseconds: 800));
+    await Future.delayed(const Duration(milliseconds: 600));
     if (!mounted) return;
+    bool ok = false;
     final auth = context.read<AuthProvider>();
-    final ok = await auth.tryAutoLogin();
+    try {
+      ok = await auth.tryAutoLogin();
+    } catch (_) {
+      ok = false;
+    }
     if (!mounted) return;
 
     if (ok) {

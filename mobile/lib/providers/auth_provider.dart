@@ -40,7 +40,7 @@ class AuthProvider extends ChangeNotifier {
       _role = savedRole ?? 'user';
       ApiService.setToken(_token);
 
-      final res = await ApiService.getMe();
+      final res = await ApiService.getMe().timeout(const Duration(seconds: 12));
       _role = res['role'] ?? _role;
       _user = AppUser.fromJson(res['user'], roleOverride: _role);
       _loading = false;

@@ -32,16 +32,22 @@ Future<void> main() async {
     }
   }
 
-  await NotificationService.initialize(
-    onTapPg: (pgId) {
-      navigatorKey.currentState?.push(
-        MaterialPageRoute(builder: (_) => PgDetailsScreen(pgId: pgId)),
-      );
-    },
-  );
+  try {
+    await NotificationService.initialize(
+      onTapPg: (pgId) {
+        navigatorKey.currentState?.push(
+          MaterialPageRoute(builder: (_) => PgDetailsScreen(pgId: pgId)),
+        );
+      },
+    );
+  } catch (e) {
+    debugPrint('NotificationService init skipped: $e');
+  }
 
   final themeProvider = ThemeProvider();
-  await themeProvider.loadTheme();
+  try {
+    await themeProvider.loadTheme();
+  } catch (_) {}
 
   runApp(
     MultiProvider(
