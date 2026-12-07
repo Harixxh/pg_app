@@ -258,4 +258,25 @@ class PgProvider extends ChangeNotifier {
       return false;
     }
   }
+
+  Future<bool> deleteOwnerPg(String pgId) async {
+    _loadingOwner = true;
+    _ownerError = null;
+    notifyListeners();
+
+    try {
+      await ApiService.deletePg(pgId);
+      _ownerPg = null;
+      _ownerFavouriteCount = 0;
+      await WidgetService.updateWidget(latestPg: null);
+      _loadingOwner = false;
+      notifyListeners();
+      return true;
+    } catch (e) {
+      _ownerError = e.toString();
+      _loadingOwner = false;
+      notifyListeners();
+      return false;
+    }
+  }
 }

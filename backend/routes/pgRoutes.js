@@ -8,6 +8,7 @@ const {
   getPgById,
   createPg,
   updatePg,
+  deletePg,
   comparePgs,
   addReview,
 } = require('../controllers/pgController');
@@ -58,6 +59,8 @@ router.put(
   upload.array('photos', 10),
   updatePg
 );
+
+router.delete('/:id', protect, requireRole('owner'), deletePg);
 
 router.post('/:id/reviews', protect, requireRole('user'), addReview);
 

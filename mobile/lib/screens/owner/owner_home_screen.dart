@@ -145,18 +145,68 @@ class OwnerHomeScreen extends StatelessWidget {
                                 .toList(),
                           ),
                           const SizedBox(height: 14),
-                          SizedBox(
-                            width: double.infinity,
-                            child: FilledButton.icon(
-                              onPressed: () => Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => OwnerEditPgScreen(pg: pg),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: FilledButton.icon(
+                                  onPressed: () => Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => OwnerEditPgScreen(pg: pg),
+                                    ),
+                                  ),
+                                  icon: const Icon(Icons.edit),
+                                  label: const Text('Edit PG'),
                                 ),
                               ),
-                              icon: const Icon(Icons.edit),
-                              label: const Text('Edit PG Details'),
-                            ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: OutlinedButton.icon(
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor:
+                                        Theme.of(context).colorScheme.error,
+                                  ),
+                                  onPressed: () async {
+                                    final confirm = await showDialog<bool>(
+                                      context: context,
+                                      builder: (ctx) => AlertDialog(
+                                        title: const Text('Delete PG?'),
+                                        content: const Text(
+                                            'This will permanently remove your PG listing so you can add a new one.'),
+                                        actions: [
+                                          TextButton(
+                                            onPressed: () =>
+                                                Navigator.pop(ctx, false),
+                                            child: const Text('Cancel'),
+                                          ),
+                                          FilledButton(
+                                            onPressed: () =>
+                                                Navigator.pop(ctx, true),
+                                            child: const Text('Delete'),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                    if (confirm == true && context.mounted) {
+                                      final ok = await pgProvider
+                                          .deleteOwnerPg(pg.id);
+                                      if (ok && context.mounted) {
+                                        await auth.refreshMe();
+                                        if (context.mounted) {
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            const SnackBar(
+                                                content: Text('PG deleted')),
+                                          );
+                                        }
+                                      }
+                                    }
+                                  },
+                                  icon: const Icon(Icons.delete_outline),
+                                  label: const Text('Delete PG'),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),

@@ -113,9 +113,15 @@ const createPg = asyncHandler(async (req, res) => {
     return res.status(404).json({ message: 'Owner not found' });
   }
   if (existingOwner.pg) {
-    return res
-      .status(400)
-      .json({ message: 'Owner already has a PG listed. Use PUT /api/pgs/:id to update it.' });
+    const existingPg = await PG.findById(existingOwner.pg);
+    if (existingPg) {
+      return res
+        .status(400)
+        .json({ message: 'Owner already has a PG listed. Use PUT /api/pgs/:id to update it.' });
+    }
+    // Stale reference (e.g. PG deleted directly in DB) — clear it
+    existingOwner.pg = null;
+    await existingOwner.save();
   }
 
   const lat = Number(req.body.lat);
@@ -220,6 +226,27 @@ const updatePg = asyncHandler(async (req, res) => {
   res.json({ success: true, pg });
 });
 
+const deletePg = asyncHandler(async (req, res) => {
+  const pg = await PG.findById(req.params.id);
+  if (!pg) {
+    return res.status(404).json({ message: 'PG not found' });
+  }
+
+  if (pg.owner.toString() !== req.user._id.toString()) {
+    return res.status(403).json({ message: 'You can only delete your own PG' });
+  }
+
+  await PG.findByIdAndDelete(pg._id);
+  await Owner.findByIdAndUpdate(req.user._id, { pg: null });
+  const User = require('../models/User');
+  await User.updateMany(
+    { favourites: pg._id },
+    { $pull: { favourites: pg._id } }
+  );
+
+  res.json({ success: true, message: 'PG deleted successfully' });
+});
+
 const comparePgs = asyncHandler(async (req, res) => {
   const { ids } = req.body;
   if (!Array.isArray(ids) || ids.length < 2) {
@@ -283,6 +310,7 @@ module.exports = {
   getPgById,
   createPg,
   updatePg,
+  deletePg,
   comparePgs,
   addReview,
 };

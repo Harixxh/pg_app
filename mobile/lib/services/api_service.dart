@@ -229,6 +229,14 @@ class ApiService {
     return _handleResponse(res);
   }
 
+  static Future<Map<String, dynamic>> deletePg(String pgId) async {
+    final res = await http.delete(
+      Uri.parse('${AppConfig.baseUrl}/pgs/$pgId'),
+      headers: _headers(),
+    );
+    return _handleResponse(res);
+  }
+
   static Future<Map<String, dynamic>> addReview({
     required String pgId,
     required int rating,
