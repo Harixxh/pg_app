@@ -1,0 +1,22 @@
+# Environment secrets
+.env
+backend/.env
+**/serviceAccountKey.json
+
+# Node.js
+backend/node_modules/
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Flutter / Dart
+mobile/.dart_tool/
+mobile/.packages
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+*.iml
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
