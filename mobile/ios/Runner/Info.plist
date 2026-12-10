@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Pg App</string>
+	<string>PG Finder</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -45,5 +45,11 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>PG Finder uses your location to show nearby PG hostels.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>PG Finder needs photo library access so owners can upload PG photos.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>PG Finder needs camera access to capture PG photos.</string>
 </dict>
 </plist>
